@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Alfredo Muzamba — Portfólio</title>
+  <meta name="description" content="Portfólio de Alfredo Muzamba — Desenvolvedor Full-Stack" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#97a1b5;
+      --accent1: linear-gradient(135deg,#7c3aed,#06b6d4);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --maxw:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6eef8;background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent), radial-gradient(900px 500px at 90% 90%, rgba(6,182,212,0.06), transparent),var(--bg);}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:28px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow: 0 6px 30px rgba(2,6,23,0.7);}
+
+    header{display:flex;gap:20px;align-items:center}
+    .avatar{width:120px;height:120px;border-radius:16px;overflow:hidden;flex-shrink:0;background:linear-gradient(180deg,#111827,#0b1220);display:grid;place-items:center;border:1px solid rgba(255,255,255,0.04)}
+    .avatar img{width:100%;height:100%;object-fit:cover}
+    .intro{flex:1}
+    h1{margin:0;font-size:28px;letter-spacing: -0.5px}
+    .role{color:var(--muted);margin-top:6px}
+    .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+    .chip{background:var(--glass);padding:8px 10px;border-radius:999px;font-weight:600;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    nav{display:flex;gap:10px;margin-left:auto}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 12px;border-radius:10px;color:inherit;text-decoration:none;cursor:pointer}
+    .cta{background:var(--accent1);color:white;border:none;padding:10px 14px;border-radius:12px;font-weight:700}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:24px}
+    .card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    .about p{color:var(--muted);line-height:1.6}
+
+    .section-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .section-title h3{margin:0}
+
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .skill{background:var(--glass-2);padding:10px 12px;border-radius:8px;font-weight:600;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    .list-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,0.02)}
+    .list-item:last-child{border-bottom:none}
+
+    .projects .project{padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);margin-bottom:12px}
+    .project h4{margin:0 0 6px 0}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+
+    aside .contact p{margin:6px 0;color:var(--muted)}
+    .socials{display:flex;gap:8px;margin-top:8px}
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--glass);text-decoration:none;color:inherit;border:1px solid rgba(255,255,255,0.02)}
+
+    footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:980px){main{grid-template-columns:1fr}aside{order:2}header{flex-direction:column;align-items:flex-start}.avatar{width:96px;height:96px}}
+
+    /* small animations */
+    .avatar, .card{transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s}
+    .avatar:hover{transform:translateY(-6px)}
+
+    /* contact form */
+    .contact-form{display:grid;gap:8px}
+    .contact-form input,.contact-form textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:inherit}
+    .contact-form textarea{min-height:100px;resize:vertical}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar" id="avatarBox">
+        <img id="avatarImg" src="https://via.placeholder.com/400x400.png?text=Sua+Foto" alt="Foto de Alfredo" />
+        <input type="file" id="avatarInput" accept="image/*" style="display:none" />
+      </div>
+      <div class="intro">
+        <h1>Alfredo Muzamba B. Francisco</h1>
+        <div class="role">Estudante de Engenharia Informática • Desenvolvedor Full-Stack</div>
+        <div class="chips" aria-hidden>
+          <span class="chip">Python</span></span>
+          <span class="chip">SvelteKit</span></span>
+          <span class="chip">FastAPI • PostgreSQL</span></span>
+          <span class="chip">HTML • CSS • JS</span>
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="#about">Sobre</a>
+        <a class="btn" href="#projects">Projetos</a>
+        <a class="btn" href="#contact">Contacto</a>
+        <button class="cta" id="downloadCV">Baixar CV</button>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="card about" id="about">
+          <div class="section-title"><h3>Sobre mim</h3></div>
+          <p>Estudante do 5.º ano de Engenharia Informática com foco em desenvolvimento web e aplicações full-stack. Experiência prática em Python / FastAPI, Prisma, PostgreSQL e Vue.js. Procuro oportunidade de estágio ou vaga júnior para aplicar e expandir competências técnicas em projetos reais.</p>
+
+          <div style="margin-top:16px">
+            <div class="section-title"><h3>Competências Técnicas</h3></div>
+            <div class="skills">
+              <span class="skill">Python / FastAPI</span>
+              <span class="skill">Express.js</span>
+              <span class="skill">Prisma</span>
+              <span class="skill">PostgreSQL</span>
+              <span class="skill">SvelteKit</span>
+              <span class="skill">Pinia</span>
+              <span class="skill">HTML/CSS/JS</span>
+              <span class="skill">Docker (básico)</span>
+              <span class="skill">Git/GitHub</span>
+            </div>
+          </div>
+
+          <div style="margin-top:16px">
+            <div class="section-title"><h3>Perfil</h3></div>
+            <p>Proativo, boa comunicação, aprendizagem rápida e capacidade de trabalho em equipa. Experiência no desenvolvimento de um projeto de Delivery e Marketplace (backend com Node + Prisma e frontend em SvelteKit).</p>
+          </div>
+        </div>
+
+        <div class="card projects" id="projects" style="margin-top:18px">
+          <div class="section-title"><h3>Projetos em destaque</h3></div>
+
+          <div class="project">
+            <h4>Delivery e Marketplace (em desenvolvimento)</h4>
+            <p>Projeto full-stack com backend em Python / FastAPI + Express + Prisma e base de dados PostgreSQL. Frontend em SvelteKit usando Pinia para estado e Fetch API para consumo da API. Autenticação por JWT, gestão de produtos e perfis.</p>
+          </div>
+
+          <div class="project">
+            <h4>Outros exercícios e trabalhos académicos</h4>
+            <p>Vários trabalhos práticos em Python / FastAPI, frontends em Vue.js e projetos de base de dados — foco em arquitetura modular, validações e segurança básica.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card contact">
+          <div class="section-title"><h3>Contacto</h3></div>
+          <p><strong>Email:</strong> <a href="mailto:almuzamba25@gmail.com">almuzamba25@gmail.com</a></p>
+          <p><strong>Telefone:</strong> 972 283 939</p>
+          <p><strong>Local:</strong> Talatona / Danjarreux</p>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/alfredo-muzamba-613437294/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="#">GitHub</a>
+            <a href="#">Portfolio (PDF)</a>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="section-title"><h3>Formação</h3></div>
+            <p>Licenciatura em Engenharia Informática — Universidade Agostinho Neto (2020 — Presente)</p>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="section-title"><h3>Idiomas</h3></div>
+            <p>Português — Nativo</p>
+            <p>Inglês — Intermédio</p>
+            <p>Francês — Básico</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="section-title"><h3>Competências Pessoais</h3></div>
+          <div class="list-item"><div>Proatividade</div><div></div></div>
+          <div class="list-item"><div>Boa comunicação</div><div></div></div>
+          <div class="list-item"><div>Trabalho em equipa</div><div></div></div>
+          <div class="list-item"><div>Resolução de problemas</div><div></div></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div>Feito com ♥ por <strong>Alfredo Muzamba</strong> — Disponível para estágio ou vaga júnior</div>
+    </footer>
+  </div>
+
+  <script>
+    // Baixar CV: se quiseres que o botão baixe o PDF local, coloca o PDF na mesma pasta e ajuste o href
+    document.getElementById('downloadCV').addEventListener('click', function(){
+      // alterar o caminho abaixo se carregares o CV para a mesma pasta
+      const cvUrl = 'ALFREDO_mUZAMBA_BAPTISTA_FRANCISCO.pdf';
+      // tenta abrir em nova aba
+      window.open(cvUrl, '_blank');
+    });
+
+    // Smooth anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        e.preventDefault();
+        const id = a.getAttribute('href');
+        if(id==='#') return;
+        const el = document.querySelector(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      })
+    })
+  
+    // === Upload de Foto ===
+    const avatarBox = document.getElementById('avatarBox');
+    const avatarImg = document.getElementById('avatarImg');
+    const avatarInput = document.getElementById('avatarInput');
+
+    avatarBox.addEventListener('click', () => {
+      avatarInput.click();
+    });
+
+    avatarInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        avatarImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+  </script>
+</body>
+</html>
